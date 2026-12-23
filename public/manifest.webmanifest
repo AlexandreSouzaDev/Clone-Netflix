@@ -1,0 +1,21 @@
+{
+  "name": "Poltrona",
+  "short_name": "Poltrona",
+  "description": "Filmes completos, de graça e sem cadastro.",
+  "lang": "pt-BR",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1613",
+  "theme_color": "#0f211c",
+  "categories": ["entertainment"],
+  "icons": [
+    { "src": "icones/poltrona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/poltrona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/poltrona-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Minha lista", "url": "./#/minha-lista" },
+    { "name": "Buscar", "url": "./#/busca" }
+  ]
+}

@@ -1,0 +1,150 @@
+:root {
+  --sala: #0f211c;
+  --sala-funda: #0a1613;
+  --estofado: #18332b;
+  --estofado-claro: #21443a;
+  --costura: #35584c;
+  --papel: #f3f1e8;
+  --papel-fosco: #b3c5bc;
+  --rosa: #ffb3c1;
+  --rosa-claro: #ffccd5;
+  --alerta: #ffc27a;
+
+  --texto: 'Instrument Sans Variable', system-ui, sans-serif;
+  --letreiro: 'Anybody Variable', 'Arial Black', sans-serif;
+
+  --margem: clamp(18px, 4vw, 64px);
+  --altura: clamp(138px, 15.5vw, 236px);
+  --topo: 72px;
+  --barra: 0px;
+  --forma-de-poltrona: 16px 16px 5px 5px;
+  --suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --topo: 60px;
+    --barra: calc(62px + env(safe-area-inset-bottom));
+  }
+}
+
+html {
+  scrollbar-color: var(--costura) var(--sala);
+}
+
+body {
+  background: var(--sala);
+  color: var(--papel);
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+legend {
+  float: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+label {
+  touch-action: manipulation;
+}
+
+img,
+video {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+main:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--rosa);
+  color: var(--sala-funda);
+}
+
+.icone {
+  flex: none;
+}
+
+.pular-para-conteudo {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--papel);
+  color: var(--sala-funda);
+  transform: translateY(-200%);
+}
+
+.pular-para-conteudo:focus {
+  transform: none;
+}
+
+.carregando {
+  min-height: 100svh;
+  background: var(--sala-funda);
+}
+
+.texto {
+  max-width: 68ch;
+  color: var(--papel-fosco);
+}
+
+.texto p + p {
+  margin-top: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

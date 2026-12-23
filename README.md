@@ -1,99 +1,68 @@
+# Poltrona
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="shortcut icon" href="favicon.ico" />
-  </head>
-  <body>
-    <header class="header">
-      <img src="https://user-images.githubusercontent.com/100946873/190888671-d0d1a6c1-3405-4bb7-ac9a-6e7e860e6ef8.svg" />
-      <a href="#">Entrar</a>
-    </header>
-    <main class="main">
-      <div class="main-child">
-        <h1>Filmes, séries e muito mais. Sem limites.</h1>
-        <span>Assista onde quiser. Cancele quando quiser.</span>
-        <form class="form-cta">
-          <input type="text" placeholder="Email" />
-          <button>Vamos lá</button>
-        </form>
-        <p>
-          Pronto para assistir? Informe seu email para criar ou reiniciar sua
-          assinatura.
-        </p>
-      </div>
-      <div class="gradient"></div>
-    </main>
-    <section class="section">
-      <div class="container">
-        <div class="grid">
-          <div>
-            <h1>Aproveite na TV.</h1>
-            <p>
-              Assista em Smart TVs, PlayStation, Xbox, Chromecast, Apple TV,
-              aparelhos de Blu-ray e outros aparelhos.
-            </p>
-          </div>
-          <div class="img-tv">
-            <img src="https://user-images.githubusercontent.com/100946873/190888685-2091755e-2c21-46ba-9c06-f7a6a0750a67.png" alt="TV" />
-            <video class="video-tv" autoplay playsinline muted loop>
-              <source
-                src="https://user-images.githubusercontent.com/100946873/190888666-b7b69ff1-4b58-4cab-952a-1f54393bbb0a.jpg"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="download section">
-      <div class="container">
-        <div class="grid">
-          <div>
-            <h1>Baixe séries para assistir offline.</h1>
-            <p>
-              Salve seus títulos favoritos e sempre tenha algo para assistir.
-            </p>
-          </div>
-          <div class="img-tv">
-            <img src="https://user-images.githubusercontent.com/100946873/190888666-b7b69ff1-4b58-4cab-952a-1f54393bbb0a.jpg" alt="El" />
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="device-pile section">
-      <div class="container">
-        <div class="grid">
-          <div>
-            <h1>Assista quando quiser.</h1>
-            <p>
-              Assista no celular, tablet, smart TV ou notebook sem pagar a mais
-              por isso.
-            </p>
-          </div>
-          <div class="img-tv">
-            <img src="https://user-images.githubusercontent.com/100946873/190888660-b7d7406a-5b5b-49c2-b8e1-915d3089dea9.png" alt="Device Pile" />
-            <video class="video-tv" autoplay playsinline muted loop>
-              <source
-                src="https://user-images.githubusercontent.com/100946873/190888685-2091755e-2c21-46ba-9c06-f7a6a0750a67.png"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer class="footer">
-      <form class="form-cta">
-        <input type="text" placeholder="Email" />
-        <button>Vamos lá</button>
-      </form>
-      <p>Copyright © 2020 Netflix Brasil. Todos os direitos reservados.</p>
-    </footer>
-  </body>
-</html>
+Streaming de filmes que dá para assistir de verdade, de graça e sem cadastro. São 37 títulos (34 filmes e 3 séries) em domínio público ou com licença aberta, de _Viagem à Lua_ (1902) a _Singularity_ (2026).
 
+![Tela de entrada da Poltrona](docs/entrada.jpg)
+
+## O que tem
+
+- **Player próprio:** troca de qualidade (1080p, 480p e 240p), legenda em português, velocidade, tela cheia, janela flutuante e atalhos de teclado
+- **Continua de onde parou**, em filme e em episódio, e chama o próximo episódio sozinho
+- **Se uma versão do vídeo falhar**, o player tenta a próxima antes de mostrar erro
+- **Até 5 perfis**, cada um com lista, histórico e cor de poltrona. O infantil só mostra os títulos livres
+- **Busca** por título, pessoa, gênero, país ou ano, sem ligar para acento
+- **Filtros** por gênero, época, duração e legenda
+- **Instala como aplicativo** no celular e no computador, e abre mesmo sem internet
+- **Cartazes na proporção original** de cada filme, com o título esticado pela fonte variável até preencher o quadro
+
+## Atalhos do player
+
+| Tecla | Faz |
+| --- | --- |
+| Espaço ou K | Toca e pausa |
+| ← → ou J L | Volta e avança 10 segundos |
+| ↑ ↓ | Volume |
+| M | Liga e desliga o som |
+| C | Legenda |
+| F | Tela cheia |
+| N | Próximo episódio |
+| Esc | Sai do filme |
+
+No celular, dois toques de um lado da tela pulam 10 segundos.
+
+## Como rodar
+
+Precisa do Node 22 ou mais novo.
+
+```bash
+npm install
+npm run dev
+```
+
+Outros comandos: `npm test`, `npm run lint` e `npm run build`.
+
+## Como é feito
+
+React 19, Vite, React Router, Bootstrap 5 (reboot e utilitários), HTML5, CSS3 e Vitest.
+
+```
+src/
+  componentes/   cartaz, fileira, topo, tela com prévia...
+  contexto/      perfis, lista e progresso (salvos no navegador)
+  dados/         catálogo e fileiras do início
+  paginas/       uma por rota
+  player/        vídeo, legendas, ajustes e luz ambiente
+  utils/         busca, formatação, endereços dos vídeos
+```
+
+Para incluir um filme, basta acrescentar um item em `src/dados/catalogo.js` e uma cena em `public/cenas/`. O arquivo precisa estar no Wikimedia Commons.
+
+## De onde vêm os filmes
+
+Os vídeos e as legendas são carregados direto do [Wikimedia Commons](https://commons.wikimedia.org). Os filmes até 1955 estão em domínio público no Brasil (lei 9.610/98, art. 44). As animações são da Blender Foundation e do Blender Studio, com licenças Creative Commons. A lista completa, com autoria e licença de cada um, fica na página Créditos do site.
+
+As cenas em `public/cenas/` foram tiradas dos próprios filmes e seguem a mesma licença deles.
+
+## Autor
+
+Alexandre de Souza Moreira, de Vitória, ES. [LinkedIn](https://www.linkedin.com/in/alexandresouzadev07) · [Portfólio](https://alexandresouzadev.github.io/portfolio/)
